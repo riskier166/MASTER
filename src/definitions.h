@@ -1,28 +1,19 @@
-#ifndef __DEFINITIONS_H__
-#define __DEFINITIONS_H__
-
-#include <stdio.h>
-#include <SimplePWM.h>
-#include <SimpleGPIO.h>
-#include <SimpleADC.h>
-#include <SimpleTimer.h> 
-#include <SimpleUART.h>
+#pragma once
 #include <esp_timer.h>
 #include <esp_task_wdt.h>
+#include <SimpleUART.h>
+#include <SimpleGPIO.h>
 
-// while Timer Stuff
-SimpleTimer timer;
-bool flag = false;
-uint64_t dt_us = 10000; // 10 ms
+#define RX 17
+#define TX 16
 
-// UART communication ESP-ESP stuff 
-uint8_t TX_RX[] = {17, 16}; // TX, RX
-SimpleUART uart_esp(9600,UART_NUM_2,TX_RX[0],TX_RX[1]);
-uint8_t message_length_esps;
-uint8_t message_length;
-char message[128],response[128];
+SimpleUART uart(115200);
+SimpleUART uart2(9600, UART_NUM_2, TX, RX);
+uint64_t current = 0, prev = 0, dt_us = 10000;
+
+uint8_t message_length, message_length2;
+float velocity;
+
+char message[128];
+char response[128];
 int read_bytes;
-int angle, velocity;
-
-
-#endif // __DEFINITIONS_H__
